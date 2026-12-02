@@ -127,3 +127,46 @@ def mock_get_devices(mock_atw_device: MagicMock) -> Generator[MagicMock]:
         side_effect=_get_devices,
     ) as mock:
         yield mock
+
+
+def _build_mock_erv_device() -> MagicMock:
+    """Build a mock ErvDevice with all properties."""
+    device = MagicMock()
+    device.device_id = "erv001"
+    device.building_id = "building001"
+    device.mac = "11:22:33:44:55:66"
+    device.serial = "ERV123456"
+    device.name = "Lossnay"
+    device.units = [{"model": "ERV-Unit", "serial": "unit-serial-2"}]
+    device.power = True
+    device.fan_speed = "2"
+    device.fan_speeds = ["1", "2", "3", "4"]
+    device.ventilation_mode = "recovery"
+    device.ventilation_modes = ["recovery", "bypass", "auto"]
+    device.set = AsyncMock()
+    device.update = AsyncMock()
+    return device
+
+
+@pytest.fixture
+def mock_erv_device() -> MagicMock:
+    """Return the mock ERV device for direct access in tests."""
+    return _build_mock_erv_device()
+
+
+@pytest.fixture
+def mock_get_erv_devices(mock_erv_device: MagicMock) -> Generator[MagicMock]:
+    """Mock pymelcloud.get_devices with a single ERV device."""
+
+    async def _get_devices(**kwargs):
+        return {
+            pymelcloud.DEVICE_TYPE_ATA: [],
+            pymelcloud.DEVICE_TYPE_ATW: [],
+            pymelcloud.DEVICE_TYPE_ERV: [mock_erv_device],
+        }
+
+    with patch(
+        "homeassistant.components.melcloud.get_devices",
+        side_effect=_get_devices,
+    ) as mock:
+        yield mock

@@ -60,6 +60,19 @@
         "name": "Water pump {number}"
       }
     },
+    "fan": {
+      "ventilation": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "[%key:common::state::auto%]",
+              "bypass": "Bypass",
+              "recovery": "Energy recovery"
+            }
+          }
+        }
+      }
+    },
     "number": {
       "flow_temperature": {
         "name": "Flow temperature"
